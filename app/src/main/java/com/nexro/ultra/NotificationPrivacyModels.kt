@@ -43,9 +43,10 @@ object NotificationPrivacyReducer {
             val old = current[event.record.key]
             current + (event.record.key to event.record.copy(
                 removed = false,
-                popupVisibility = old?.popupVisibility ?: PopupVisibility.UNKNOWN,
-                phase = if (old?.phase == PrivacyPhase.MASK_ACTIVE) PrivacyPhase.MASK_ACTIVE
-                        else PrivacyPhase.NOTIFICATION_OBSERVED
+                popupVisibility = event.record.popupVisibility.takeIf { it != PopupVisibility.UNKNOWN }
+                    ?: old?.popupVisibility ?: PopupVisibility.UNKNOWN,
+                phase = if (old?.phase == PrivacyPhase.MASK_ACTIVE || event.record.phase == PrivacyPhase.MASK_ACTIVE)
+                    PrivacyPhase.MASK_ACTIVE else PrivacyPhase.NOTIFICATION_OBSERVED
             ))
         }
         is NotificationPrivacyEvent.Removed -> current[event.key]?.let { record ->
@@ -110,7 +111,7 @@ object PrivacyEligibilityEngine {
             return Decision(true, false, "Notification is tracked, but its importance does not indicate heads-up eligibility.")
         }
         if (record.popupVisibility != PopupVisibility.CONFIRMED_VISIBLE) {
-            return Decision(true, false, "Posted notification does not prove a visible heads-up popup.")
+            return Decision(true, false, "Rendered heads-up bounds and popup visibility are not confirmed by public Android APIs.")
         }
         return Decision(
             eligibleForTracking = true,
