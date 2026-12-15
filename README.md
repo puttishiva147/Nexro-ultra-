@@ -1,5 +1,9 @@
 # Nexro Ultra — Android
 
+<p align="center">
+  <a href="https://shiva-technologies-group.vercel.app/"><img src="https://img.shields.io/badge/Explore%20STG-Official%20Website-C9A96E?style=for-the-badge&labelColor=111111" alt="Explore Shiva Technologies Group" /></a>
+</p>
+
 Nexro Ultra is an independent project and brand. It is not part of VEIL.
 
 ## Current implementation (0.2.0)
